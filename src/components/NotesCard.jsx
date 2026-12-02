@@ -1,9 +1,10 @@
-function NoteCard() {
+function NoteCard({ note }) {
+    const { title, content, category } = note;
     return (
         <article>
-            <p>Personnel</p>
-            <h3>Bienvenue dans mon carnet</h3>
-            <p>Cette note est un exemple : bientôt, chaque carte aura son propre contenu.</p>
+            <p>{category}</p>
+            <h3>{title}</h3>
+            <p>{content}</p>
         </article>
     );
 }
