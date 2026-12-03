@@ -45,19 +45,37 @@ function App() {
         setNotes((prevNotes) => [exemple, ...prevNotes]);
     }
 
+    function handleDelete(id) {
+        setNotes((prevNotes) => prevNotes.filter((note) => note.id !== id));
+    }
+
+    function handleToggleImportant(id) {
+        setNotes((prevNotes) =>
+            prevNotes.map((note) =>
+                note.id === id ? { ...note, important: !note.important } : note,
+            ),
+        );
+    }
+
     const total = notes.length;
+    const importante = notes.filter((note) => note.important).length;
 
     return (
         <div className="app">
             <Header title="Mon carnet de notes" />
             <main>
                 <p>
-                    {total} note{total > 1 ? 's' : ''} dans le carnet
+                    {total} note{total > 1 ? 's' : ''} dans le carnet - {importante} importante
+                    {importante > 1 ? 's' : ''}
                 </p>
                 <button type="button" onClick={handleAddSample}>
                     Ajouter une note d'exemple
                 </button>
-                <NoteList notes={notes} />
+                <NoteList
+                    notes={notes}
+                    onDelete={handleDelete}
+                    onToggleImportant={handleToggleImportant}
+                />
             </main>
         </div>
     );
