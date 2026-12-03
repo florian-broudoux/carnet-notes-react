@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Header from './components/Header';
 import NoteList from './components/NoteList';
 
@@ -29,11 +30,34 @@ const INITIAL_NOTES = [
 ];
 
 function App() {
+    const [notes, setNotes] = useState(INITIAL_NOTES);
+
+    function handleAddSample() {
+        const exemple = {
+            id: Date.now(),
+            title: "Note d'exemple",
+            content: "Ajouter une note d'exemple",
+            category: 'Personnel',
+            date: new Date().toISOString(),
+            important: false,
+        };
+
+        setNotes((prevNotes) => [exemple, ...prevNotes]);
+    }
+
+    const total = notes.length;
+
     return (
         <div className="app">
             <Header title="Mon carnet de notes" />
             <main>
-                <NoteList notes={INITIAL_NOTES} />
+                <p>
+                    {total} note{total > 1 ? 's' : ''} dans le carnet
+                </p>
+                <button type="button" onClick={handleAddSample}>
+                    Ajouter une note d'exemple
+                </button>
+                <NoteList notes={notes} />
             </main>
         </div>
     );
