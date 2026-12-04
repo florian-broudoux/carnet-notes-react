@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Header from './components/Header';
 import NoteList from './components/NoteList';
 import NoteForm from './components/NoteForm';
+import styles from './App.module.css';
 
 const INITIAL_NOTES = [
     {
@@ -60,14 +61,14 @@ function App() {
     const importante = notes.filter((note) => note.important).length;
 
     return (
-        <div className="app">
+        <div className={styles.app}>
             <Header title="Mon carnet de notes" />
-            <main>
-                <p>
-                    {total} note{total > 1 ? 's' : ''} dans le carnet - {importante} importante
+            <main className={styles.main}>
+                <p className={styles.counter}>
+                    {total} note{total > 1 ? 's' : ''} • {importante} importante
                     {importante > 1 ? 's' : ''}
                 </p>
-                <NoteForm onAdd={handleAddNote}>Ajouter une nouvelle note</NoteForm>
+                <NoteForm onAdd={handleAddNote} />
                 <NoteList
                     notes={notes}
                     onDelete={handleDelete}

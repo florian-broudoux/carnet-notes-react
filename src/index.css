@@ -1,4 +1,4 @@
-/* Styles globaux du carnet de notes */
+/* Styles globaux : la base commune à toute l'application (importée une fois, dans main.jsx) */
 *,
 *::before,
 *::after {
@@ -13,8 +13,19 @@ body {
     background-color: #f5f7fb;
 }
 
-.app {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem;
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Focus bien visible au clavier, sur tous les éléments interactifs */
+:focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 2px;
 }
