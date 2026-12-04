@@ -1,10 +1,12 @@
 import styles from './NoteCard.module.css';
 
 function NoteCard({ note, onDelete, onToggleImportant }) {
-    const { id, title, content, category, important } = note;
+    const { id, title, content, category, important, date } = note;
 
     // La classe .important s'ajoute seulement si la note est importante
     const cardClassName = important ? `${styles.card} ${styles.important}` : styles.card;
+
+    const dateFr = new Date(date).toLocaleDateString('fr-FR');
 
     return (
         <article className={cardClassName}>
@@ -13,6 +15,9 @@ function NoteCard({ note, onDelete, onToggleImportant }) {
             {/* Rendu conditionnel : le badge n'apparaît que pour une note importante */}
             {important && <p className={styles.badge}>⭐ Importante</p>}
             <p className={styles.content}>{content}</p>
+            <time className={styles.date} dateTime={date}>
+                {dateFr}
+            </time>
             <div className={styles.actions}>
                 <button
                     type="button"

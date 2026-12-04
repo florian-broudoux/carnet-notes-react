@@ -3,6 +3,7 @@ import Header from './components/Header';
 import NoteList from './components/NoteList';
 import NoteForm from './components/NoteForm';
 import styles from './App.module.css';
+import NoteCounter from './components/NoteCounter';
 
 const INITIAL_NOTES = [
     {
@@ -57,17 +58,11 @@ function App() {
         );
     }
 
-    const total = notes.length;
-    const importante = notes.filter((note) => note.important).length;
-
     return (
         <div className={styles.app}>
             <Header title="Mon carnet de notes" />
             <main className={styles.main}>
-                <p className={styles.counter}>
-                    {total} note{total > 1 ? 's' : ''} • {importante} importante
-                    {importante > 1 ? 's' : ''}
-                </p>
+                <NoteCounter notes={notes} />
                 <NoteForm onAdd={handleAddNote} />
                 <NoteList
                     notes={notes}
@@ -75,6 +70,9 @@ function App() {
                     onToggleImportant={handleToggleImportant}
                 />
             </main>
+            <footer className={styles.footer}>
+                <p>Mon carnet de notes · projet réalisé avec React et Vite</p>
+            </footer>
         </div>
     );
 }

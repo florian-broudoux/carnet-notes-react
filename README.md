@@ -1,16 +1,44 @@
-# React + Vite
+# Mon carnet de notes React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Carnet de notes en une page, réalisé pendant la mission « React.js, les fondamentaux » : ajouter une note (titre, contenu, catégorie), la marquer comme importante, la supprimer, compter les notes.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Puis ouvrir l'adresse affichée par Vite (http://localhost:5173).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+| Commande          | Rôle                               |
+| ----------------- | ---------------------------------- |
+| `npm run dev`     | serveur de développement           |
+| `npm run build`   | version de production dans `dist/` |
+| `npm run preview` | aperçu de la version de production |
+| `npm run lint`    | analyse du code avec ESLint        |
+| `npm run format`  | mise en forme avec Prettier        |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Organisation
+
+```text
+src/
+├── main.jsx              point d'entrée (StrictMode, createRoot)
+├── App.jsx               composant racine : l'état des notes et les fonctions qui le modifient
+├── App.module.css
+├── index.css             styles globaux
+└── components/
+    ├── Header.jsx        en-tête (titre, sous-titre)
+    ├── NoteCounter.jsx   compteur de notes
+    ├── NoteForm.jsx      formulaire contrôlé d'ajout
+    ├── NoteList.jsx      liste des notes (ou message si le carnet est vide)
+    └── NoteCard.jsx      carte d'une note
+```
+
+Chaque composant a sa feuille de style (CSS Module) à côté de lui.
+
+## Technologies
+
+React 19, Vite 8, CSS Modules, ESLint, Prettier. Les notes sont gardées en mémoire : elles disparaissent quand on recharge la page.
