@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import NoteList from './components/NoteList';
+import NoteForm from './components/NoteForm';
 
 const INITIAL_NOTES = [
     {
@@ -32,17 +33,15 @@ const INITIAL_NOTES = [
 function App() {
     const [notes, setNotes] = useState(INITIAL_NOTES);
 
-    function handleAddSample() {
-        const exemple = {
+    function handleAddNote(newNote) {
+        const note = {
             id: Date.now(),
-            title: "Note d'exemple",
-            content: "Ajouter une note d'exemple",
-            category: 'Personnel',
+            ...newNote,
             date: new Date().toISOString(),
             important: false,
         };
 
-        setNotes((prevNotes) => [exemple, ...prevNotes]);
+        setNotes((prevNotes) => [note, ...prevNotes]);
     }
 
     function handleDelete(id) {
@@ -68,9 +67,7 @@ function App() {
                     {total} note{total > 1 ? 's' : ''} dans le carnet - {importante} importante
                     {importante > 1 ? 's' : ''}
                 </p>
-                <button type="button" onClick={handleAddSample}>
-                    Ajouter une note d'exemple
-                </button>
+                <NoteForm onAdd={handleAddNote}>Ajouter une nouvelle note</NoteForm>
                 <NoteList
                     notes={notes}
                     onDelete={handleDelete}
